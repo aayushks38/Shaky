@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dark mode color overrides.
+  These values automatically replace values/colors.xml when the system is in dark mode.
+-->
+<resources>
+    <!-- ── Brand / Primary ──────────────────────────────────────── -->
+    <color name="color_primary">#9B8FFF</color>
+    <color name="color_primary_variant">#7C6FFF</color>
+    <color name="color_secondary">#FF6B9D</color>
+
+    <!-- ── Backgrounds ──────────────────────────────────────────── -->
+    <color name="background_primary">#0D0D1A</color>
+    <color name="surface_primary">#1A1A2E</color>
+    <color name="surface_accent">#16213E</color>
+
+    <!-- ── Text ─────────────────────────────────────────────────── -->
+    <color name="text_primary">#EAEAF5</color>
+    <color name="text_secondary">#8888BB</color>
+
+    <!-- ── Status Indicators ────────────────────────────────────── -->
+    <color name="status_active">#00E676</color>
+    <color name="status_inactive">#FF5252</color>
+
+    <!-- ── UI Chrome ─────────────────────────────────────────────── -->
+    <color name="divider_color">#2A2A3E</color>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Material Design 3 DayNight theme.
+      Light-mode variant — the system automatically switches to values-night/themes.xml
+      when the device is in dark mode.
+    -->
+    <style name="Theme.Shaky" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/surface_accent</item>
+        <item name="colorOnPrimaryContainer">@color/color_primary</item>
+
+        <!-- Surface / Background -->
+        <item name="colorSurface">@color/surface_primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:windowBackground">@color/background_primary</item>
+
+        <!-- Status / Navigation bar -->
+        <item name="android:statusBarColor">@color/background_primary</item>
+        <item name="android:navigationBarColor">@color/background_primary</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Translucent dark fullscreen theme for Shaky Assistant -->
+    <style name="Theme.Shaky.Assistant" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#9B8FFF</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSurface">#121212</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="android:windowBackground">#F20A0A14</item> <!-- Deep dark, slightly transparent for overlay feel -->
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+    </style>
+</resources>

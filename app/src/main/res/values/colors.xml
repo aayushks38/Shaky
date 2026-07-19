@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── Brand / Primary ──────────────────────────────────────── -->
+    <color name="color_primary">#6C3FFF</color>
+    <color name="color_primary_variant">#4A2AC2</color>
+    <color name="color_secondary">#FF6B9D</color>
+
+    <!-- ── Backgrounds ──────────────────────────────────────────── -->
+    <color name="background_primary">#F0F0FF</color>
+    <color name="surface_primary">#FFFFFF</color>
+    <color name="surface_accent">#EDE8FF</color>
+
+    <!-- ── Text ─────────────────────────────────────────────────── -->
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#6666AA</color>
+
+    <!-- ── Status Indicators ────────────────────────────────────── -->
+    <color name="status_active">#00C853</color>
+    <color name="status_inactive">#FF1744</color>
+
+    <!-- ── UI Chrome ─────────────────────────────────────────────── -->
+    <color name="divider_color">#E0E0EE</color>
+</resources>

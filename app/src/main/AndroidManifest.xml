@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ── Permissions ────────────────────────────────────────────── -->
+
+    <!-- Required to start a foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Required on API 34+ to specify the foreground service type -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Required on API 33+ to post notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Required to start service automatically on phone reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Required for vibration feedback -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Required for voice assistant speech recognition -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Required for flashlight control via assistant -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Foreground service with microphone type (wake word, future) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- Required to start activities from the background on Android 10+ -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Declare accelerometer usage; not required so devices without it can still install -->
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false" />
+
+    <queries>
+        <!-- WhatsApp -->
+        <package android:name="com.whatsapp" />
+        <!-- Spotify -->
+        <package android:name="com.spotify.music" />
+        <!-- GITAM Packages -->
+        <package android:name="com.gitamapps.mygitam" />
+        <package android:name="com.gitam.student" />
+        <package android:name="in.ac.gitam" />
+        <package android:name="com.gitam.app" />
+        <package android:name="com.gitam.engage" />
+        <package android:name="in.gitam.android" />
+        <package android:name="com.gitam.gdiner" />
+        <package android:name="com.supersuman.gitamite" />
+        <!-- Chrome & YouTube -->
+        <package android:name="com.android.chrome" />
+        <package android:name="com.google.android.youtube" />
+    </queries>
+
+    <!-- ── Application ───────────────────────────────────────────── -->
+    <application
+        android:name=".ShakyApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Shaky">
+
+        <!-- Main launcher activity -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Settings activity — not exported, accessed only via intent -->
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- About activity — not exported -->
+        <activity
+            android:name=".ui.AboutActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- Shaky Assistant — always-dark voice assistant screen -->
+        <activity
+            android:name=".assistant.AssistantActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Shaky.Assistant"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- WakeWord service placeholder (not yet activated) -->
+        <service
+            android:name=".wakeword.WakeWordService"
+            android:exported="false" />
+
+        <!-- Foreground service for shake monitoring -->
+        <service
+            android:name=".service.ShakeMonitorService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Floating Assist Ball Service -->
+        <service
+            android:name=".service.AssistBallService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Auto-start on boot receiver -->
+        <receiver
+            android:name=".service.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

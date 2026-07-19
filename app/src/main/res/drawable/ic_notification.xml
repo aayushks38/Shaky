@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Notification small icon — waveform bars representing shake monitoring.
+  Must be a flat, monochrome vector for proper notification rendering.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Five vertical bars forming a waveform pattern -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M2,9 L4,9 L4,15 L2,15 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M6,5 L8,5 L8,19 L6,19 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11,8 L13,8 L13,16 L11,16 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,5 L18,5 L18,19 L16,19 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,9 L22,9 L22,15 L20,15 Z" />
+</vector>

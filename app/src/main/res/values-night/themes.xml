@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Dark mode Material Design 3 theme.
+      Applied automatically by the system when the device is in dark mode.
+    -->
+    <style name="Theme.Shaky" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color (lighter shade for dark backgrounds) -->
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/surface_accent</item>
+        <item name="colorOnPrimaryContainer">@color/color_primary</item>
+
+        <!-- Surface / Background -->
+        <item name="colorSurface">@color/surface_primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:windowBackground">@color/background_primary</item>
+
+        <!-- Status / Navigation bar — dark -->
+        <item name="android:statusBarColor">@color/background_primary</item>
+        <item name="android:navigationBarColor">@color/background_primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

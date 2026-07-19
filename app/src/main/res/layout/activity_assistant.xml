@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://tools.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp"
+    tools:context=".assistant.AssistantActivity">
+
+    <!-- Top Toolbar Header -->
+    <LinearLayout
+        android:id="@+id/header_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/assistant_title"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
+
+        <ImageButton
+            android:id="@+id/btn_close_assistant"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_close"
+            android:contentDescription="@string/cd_close_button"
+            app:tint="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Chat History / Conversation List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_conversation"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:clipToPadding="false"
+        android:scrollbars="vertical"
+        app:layout_constraintTop_toBottomOf="@id/header_layout"
+        app:layout_constraintBottom_toTopOf="@id/center_status_layout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Center Status & Visualization Area -->
+    <LinearLayout
+        android:id="@+id/center_status_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintBottom_toTopOf="@id/bottom_controls_layout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Transcription text -->
+        <TextView
+            android:id="@+id/tv_transcription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/assistant_greeting_subtitle"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Status label -->
+        <TextView
+            android:id="@+id/tv_assistant_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/assistant_status_idle"
+            android:textSize="14sp"
+            android:textColor="@color/color_primary"
+            android:textStyle="bold"
+            android:textAllCaps="true"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Wave visualization bars -->
+        <LinearLayout
+            android:id="@+id/layout_wave_bars"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/wave_bar_1"
+                android:layout_width="4dp"
+                android:layout_height="20dp"
+                android:layout_marginHorizontal="3dp"
+                android:background="@drawable/bg_wave_bar" />
+            <View
+                android:id="@+id/wave_bar_2"
+                android:layout_width="4dp"
+                android:layout_height="35dp"
+                android:layout_marginHorizontal="3dp"
+                android:background="@drawable/bg_wave_bar" />
+            <View
+                android:id="@+id/wave_bar_3"
+                android:layout_width="4dp"
+                android:layout_height="15dp"
+                android:layout_marginHorizontal="3dp"
+                android:background="@drawable/bg_wave_bar" />
+            <View
+                android:id="@+id/wave_bar_4"
+                android:layout_width="4dp"
+                android:layout_height="45dp"
+                android:layout_marginHorizontal="3dp"
+                android:background="@drawable/bg_wave_bar" />
+            <View
+                android:id="@+id/wave_bar_5"
+                android:layout_width="4dp"
+                android:layout_height="25dp"
+                android:layout_marginHorizontal="3dp"
+                android:background="@drawable/bg_wave_bar" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Bottom Controls Area -->
+    <LinearLayout
+        android:id="@+id/bottom_controls_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Mic Button with Pulsing frame -->
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <!-- Mic pulse background view -->
+            <View
+                android:id="@+id/view_mic_pulse"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_mic_pulse"
+                android:visibility="gone" />
+
+            <!-- Core Mic button -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_mic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_mic"
+                android:contentDescription="@string/cd_mic_button"
+                app:fabCustomSize="72dp"
+                app:maxImageSize="36dp"
+                app:backgroundTint="@color/color_primary"
+                app:tint="#FFFFFF"
+                app:elevation="4dp" />
+        </FrameLayout>
+
+        <!-- Stop Listening Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_stop_listening"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/btn_height"
+            android:text="@string/assistant_btn_stop"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:visibility="gone"
+            app:cornerRadius="@dimen/btn_radius_sm"
+            app:strokeColor="#FFFFFF"
+            app:strokeWidth="1dp"
+            style="@style/Widget.Material3.Button.OutlinedButton" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

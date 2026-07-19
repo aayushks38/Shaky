@@ -12,6 +12,7 @@ import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
+import android.content.SharedPreferences;
 import android.os.Looper;
 
 import androidx.annotation.Nullable;
@@ -58,7 +59,8 @@ public class ShakeMonitorService extends Service
      * and there are un-dispatched shakes. ~500 ms is a good balance between
      * responsiveness and CPU usage.
      */
-    private static final long FLUSH_INTERVAL_MS = 500L;
+    /** Poll the shake detector every 200 ms for fast flush response. */
+    private static final long FLUSH_INTERVAL_MS = 200L;
 
     // Dependencies
 
@@ -69,9 +71,11 @@ public class ShakeMonitorService extends Service
     private SettingsManager      settingsManager;
     private NotificationHelper   notificationHelper;
     private OverlayWindowHelper  overlayWindowHelper;
+    private ShakeCounterOverlay  shakeCounterOverlay;
     private PocketDetector       pocketDetector;
     private int                  gestureCount = 0;
     private boolean              isPaused = false;
+    private SharedPreferences.OnSharedPreferenceChangeListener preferenceChangeListener;
 
     // Flush loop
 
@@ -134,8 +138,9 @@ public class ShakeMonitorService extends Service
         launcherRepository = new AppLauncherRepository(this);
         vibrationHelper    = new VibrationHelper(this);
         notificationHelper = new NotificationHelper(this);
-        overlayWindowHelper = new OverlayWindowHelper(this);
-        pocketDetector     = new PocketDetector();
+        overlayWindowHelper  = new OverlayWindowHelper(this);
+        shakeCounterOverlay  = new ShakeCounterOverlay(this);
+        pocketDetector       = new PocketDetector();
 
         // Ensure notification channel exists before startForeground
         notificationHelper.createNotificationChannel();
@@ -143,6 +148,15 @@ public class ShakeMonitorService extends Service
         // Build ShakeDetector with current user settings
         ShakeSettings settings = settingsManager.getSettings();
         shakeDetector = new ShakeDetector(this, settings);
+
+        // Dynamic preference listener to update detector settings on the fly
+        preferenceChangeListener = (sharedPreferences, key) -> {
+            if (shakeDetector != null && settingsManager != null) {
+                Timber.d("Preferences updated, applying new settings to ShakeDetector");
+                shakeDetector.updateSettings(settingsManager.getSettings());
+            }
+        };
+        settingsManager.registerListener(preferenceChangeListener);
 
         // Register screen state receiver to ensure sensor stays registered/alive across screen state changes
         IntentFilter filter = new IntentFilter();
@@ -221,9 +235,14 @@ public class ShakeMonitorService extends Service
         flushHandler.removeCallbacks(flushRunnable);
         vibrationHelper.cancel();
         overlayWindowHelper.dismiss();
+        shakeCounterOverlay.dismiss();
 
         // Notify UI that the service has stopped
         ServiceBridge.getInstance().postServiceState(false);
+
+        if (settingsManager != null && preferenceChangeListener != null) {
+            settingsManager.unregisterListener(preferenceChangeListener);
+        }
     }
 
     @Override
@@ -323,6 +342,15 @@ public class ShakeMonitorService extends Service
      *
      * @param shakeCount Number of shakes in the sequence
      */
+    /**
+     * Called by {@link ShakeDetector} on every individual shake so the UI can
+     * show a live running count to help users understand the shake system.
+     */
+    @Override
+    public void onShakeProgress(int currentCount) {
+        shakeCounterOverlay.showCount(currentCount);
+    }
+
     @Override
     public void onShakeDetected(int shakeCount) {
         Timber.i("onShakeDetected: count=%d", shakeCount);
@@ -344,11 +372,13 @@ public class ShakeMonitorService extends Service
 
         if (matchedItem == null) {
             Timber.d("No action registered for shake count %d", shakeCount);
+            shakeCounterOverlay.hide();
             return;
         }
 
         // Check if this mapping is for the assistant
         if ("assistant".equals(matchedItem.getPackageName())) {
+            shakeCounterOverlay.hide();
             if (settingsManager.getAssistantSettings().isAssistantEnabled()) {
                 Timber.i("Launching Shaky Assistant Activity...");
                 Intent assistantIntent = new Intent(this, com.shaky.assistant.AssistantActivity.class);
@@ -383,6 +413,9 @@ public class ShakeMonitorService extends Service
         if (settings.isVibrationEnabled()) {
             vibrationHelper.vibrateOnGesture();
         }
+
+        // Hide the live counter bubble now that the sequence is resolved
+        shakeCounterOverlay.hide();
 
         // Launch the mapped application
         LaunchResult result = launcherRepository.launch(shakeCount);

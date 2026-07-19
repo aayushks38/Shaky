@@ -11,23 +11,23 @@ public final class ShakeSettings {
 
     // Default and preset values
 
-    /** Threshold for Low sensitivity preset (harder to trigger) */
-    public static final float SENSITIVITY_LOW    = 16.0f; // m/s²
+    /** Threshold for Low sensitivity preset — requires a deliberate hard shake */
+    public static final float SENSITIVITY_LOW    = 12.0f; // m/s²
 
-    /** Threshold for Medium sensitivity preset (recommended) */
-    public static final float SENSITIVITY_MEDIUM = 13.0f; // m/s²
+    /** Threshold for Medium sensitivity preset (default) */
+    public static final float SENSITIVITY_MEDIUM =  9.0f; // m/s²
 
-    /** Threshold for High sensitivity preset (easier to trigger) */
-    public static final float SENSITIVITY_HIGH   = 10.0f; // m/s²
+    /** Threshold for High sensitivity preset — triggers on a light wrist flick */
+    public static final float SENSITIVITY_HIGH   =  6.5f; // m/s²
 
-    /** Default sensitivity applied on first launch */
+    /** Default: Medium (9.0 m/s²) to balance ease-of-use with walking rejection */
     public static final float SENSITIVITY_DEFAULT = SENSITIVITY_MEDIUM;
 
     /** Default shake detection window in milliseconds */
     public static final long SHAKE_WINDOW_MS_DEFAULT = 2000L;
 
-    /** Minimum time between registered shake events in milliseconds */
-    public static final long SHAKE_INTERVAL_MS_DEFAULT = 100L;
+    /** Cooldown between dispatches (ms) — one full back-and-forth wrist motion = 1 shake */
+    public static final long SHAKE_INTERVAL_MS_DEFAULT = 350L;
 
     // Settings properties
 

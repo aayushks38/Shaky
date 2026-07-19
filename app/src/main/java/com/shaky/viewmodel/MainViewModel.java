@@ -134,9 +134,9 @@ public class MainViewModel extends AndroidViewModel {
      */
     public String getSensitivityLabel() {
         float s = settingsManager.getSensitivity();
-        if (s >= 16f) return "Low";
-        if (s >= 13f) return "Medium";
-        if (s >= 10f) return "High";
+        if (s >= 12f) return "Low";
+        if (s >= 9f) return "Medium";
+        if (s >= 6.5f) return "High";
         return "Custom";
     }
 

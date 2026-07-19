@@ -79,15 +79,15 @@
                         android:layout_marginTop="2dp"
                         android:layout_marginBottom="14dp" />
 
-                    <!-- Sensitivity slider: 8.0 (high) → 20.0 (low) -->
+                    <!-- Sensitivity slider: 3.0 (very high) → 16.0 (very low) -->
                     <com.google.android.material.slider.Slider
                         android:id="@+id/slider_sensitivity"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:valueFrom="8.0"
-                        android:valueTo="20.0"
+                        android:valueFrom="3.0"
+                        android:valueTo="16.0"
                         android:stepSize="0.5"
-                        android:value="13.0"
+                        android:value="4.5"
                         app:trackColorActive="@color/color_primary"
                         app:thumbColor="@color/color_primary"
                         android:layout_marginBottom="12dp" />

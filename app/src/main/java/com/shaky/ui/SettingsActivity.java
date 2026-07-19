@@ -274,8 +274,10 @@ public class SettingsActivity extends AppCompatActivity implements SensorEventLi
             // Guard before programmatic UI update
             isUpdatingUi = true;
 
-            binding.sliderSensitivity.setValue(settings.getSensitivityThreshold());
-            updateSensitivityLabel(settings.getSensitivityThreshold());
+            // Clamp to slider range [3.0, 16.0] before setting to avoid IllegalStateException
+            float clampedThreshold = Math.max(3.0f, Math.min(16.0f, settings.getSensitivityThreshold()));
+            binding.sliderSensitivity.setValue(clampedThreshold);
+            updateSensitivityLabel(clampedThreshold);
 
             binding.switchVibration.setChecked(settings.isVibrationEnabled());
             binding.switchToast.setChecked(settings.isToastEnabled());
@@ -335,12 +337,14 @@ public class SettingsActivity extends AppCompatActivity implements SensorEventLi
      */
     private void updateSensitivityLabel(float value) {
         String label;
-        if (value >= ShakeSettings.SENSITIVITY_LOW) {
+        if (value >= 12f) {
             label = "Low — less sensitive to movement";
-        } else if (value >= ShakeSettings.SENSITIVITY_MEDIUM) {
+        } else if (value >= 9f) {
             label = "Medium — recommended";
-        } else {
+        } else if (value >= 6.5f) {
             label = "High — very sensitive";
+        } else {
+            label = "Custom — extremely sensitive";
         }
         binding.tvSensitivityLabel.setText(label);
     }

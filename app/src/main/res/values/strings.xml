@@ -4,7 +4,7 @@
     <string name="app_name">Shaky</string>
 
     <!-- Main Screen -->
-    <string name="label_nova">Shaky</string>
+    <string name="label_shaky">Shaky</string>
     <string name="label_gesture_launcher">Gesture Launcher</string>
     <string name="status_ready">Ready to monitor</string>
     <string name="status_monitoring">Listening for gestures…</string>

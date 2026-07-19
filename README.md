@@ -47,11 +47,11 @@ To compile, run, or edit this app in Android Studio:
 
 ## 🛠️ Codebase Structure
 
-- `com.nova.shaky.sensor`: Core sensor physics logic (`ShakeDetector`, `PocketDetector`).
-- `com.nova.shaky.service`: Foreground persistence management (`ShakeMonitorService`, `AssistBallService`, `OverlayWindowHelper`).
-- `com.nova.shaky.ui`: View layers (`MainActivity`, `SettingsActivity`, `AboutActivity`).
-- `com.nova.shaky.viewmodel`: MVVM architecture bindings (`MainViewModel`, `SettingsViewModel`).
-- `com.nova.shaky.utils`: Helpers for notifications, vibration, permissions, and background task launching.
+- `com.shaky.sensor`: Core sensor physics logic (`ShakeDetector`, `PocketDetector`).
+- `com.shaky.service`: Foreground persistence management (`ShakeMonitorService`, `AssistBallService`, `OverlayWindowHelper`).
+- `com.shaky.ui`: View layers (`MainActivity`, `SettingsActivity`, `AboutActivity`).
+- `com.shaky.viewmodel`: MVVM architecture bindings (`MainViewModel`, `SettingsViewModel`).
+- `com.shaky.utils`: Helpers for notifications, vibration, permissions, and background task launching.
 
 ---
 
